@@ -42,6 +42,7 @@
 try{var q=new URLSearchParams(location.search).get('lang');if(q&&S.indexOf(q)>-1){L=q;localStorage.setItem('yaon_lang',q)}else{var s=localStorage.getItem('yaon_lang');if(S.indexOf(s)>-1)L=s}}catch(e){}
 var bot=/bot|crawl|spider|slurp|Yeti|Daum|facebookexternalhit|kakaotalk-scrap|Lighthouse/i.test(u);
 if(!L&&bot)L='ko';
+window.BOT=bot;
 if(!L){var mob=/Android|iPhone|iPad|iPod|Mobile/i.test(u)||(navigator.maxTouchPoints>1&&/Macintosh/.test(u));
  if(mob){var ls=navigator.languages&&navigator.languages.length?navigator.languages:[navigator.language||''];
   for(var i=0;i<ls.length&&!L;i++){var b=String(ls[i]).toLowerCase().split('-')[0];if(b==='tl')b='fil';if(b==='in')b='id';if(S.indexOf(b)>-1)L=b}
@@ -51,7 +52,7 @@ try{var qq=new URLSearchParams(location.search).get('lang'),cn=document.createEl
 var h=document.documentElement;h.lang=L;
 var F={th:'Noto+Sans+Thai',lo:'Noto+Sans+Lao',km:'Noto+Sans+Khmer',my:'Noto+Sans+Myanmar'};
 if(F[L])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+F[L]+':wght@300;400;600;800&display=swap">');
-if(L!=='ko'){h.classList.add('i18n-wait');window.I18N=fetch('i18n/'+L+'.json?v=1795800000').then(function(r){return r.json()}).catch(function(){return {}})}else window.I18N=Promise.resolve({});
+if(L!=='ko'){h.classList.add('i18n-wait');window.I18N=fetch('i18n/'+L+'.json?v=1796400000').then(function(r){return r.json()}).catch(function(){return {}})}else window.I18N=Promise.resolve({});
 })();
 </script>
 
@@ -320,6 +321,7 @@ footer{padding:50px 0 60px;border-top:1px solid var(--line);margin-top:110px;col
 footer .row{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
 footer nav{display:flex;gap:18px;flex-wrap:wrap}
 footer nav a:hover{color:var(--text)}
+footer .vcount{margin-top:24px;text-align:center;font-size:13px;line-height:18px;color:var(--mute);font-variant-numeric:tabular-nums}
 .topbtn{position:fixed;right:18px;bottom:18px;width:48px;height:48px;border-radius:50%;background:var(--goldg);color:#1a1206;font-size:20px;font-weight:900;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.3s;z-index:40;border:0;cursor:pointer}
 .topbtn.on{opacity:1;pointer-events:auto}
 
@@ -568,6 +570,7 @@ html:not([lang=ko]) .glab{white-space:normal}
       <a href="data-sources.html">데이터 출처</a>
     </nav>
   </div>
+  <div class="wrap vcount" id="vcount" hidden></div>
   <div class="wrap" style="margin-top:26px">© 2026 YAON</div>
 </footer>
 <button class="topbtn gold" id="top" aria-label="맨 위로">↑</button>
@@ -721,6 +724,29 @@ window.I18N.then(function(D){
   document.documentElement.classList.remove('i18n-wait');
 });
 setTimeout(function(){document.documentElement.classList.remove('i18n-wait')},2500);
+})();
+</script>
+
+<script>
+// V-count (2026-12-02) 오늘·총 방문자 — 날짜(베트남)별 숫자만 서버에 셈. 같은 브라우저 하루 1번 · 로봇·localStorage 막힘 = 세지 않고 숫자만 · 오류·3초 넘으면 줄 숨김
+(function(){
+  var SUPA='https://axgcrhfyyaaarsfnoeib.supabase.co',KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF4Z2NyaGZ5eWFhYXJzZm5vZWliIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQ1NzY0ODMsImV4cCI6MjExMDE1MjQ4M30.T17idJiZw29yeDfvhokaMeEhXfsmUV6XVznVYc7iaB4';
+  var el=document.getElementById('vcount'),K='yaon_visit_day',day=null,store=false,count=false,done=false;
+  try{day=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date())}catch(e){}
+  try{localStorage.setItem('yaon_t','1');localStorage.removeItem('yaon_t');store=true}catch(e){}
+  if(!window.BOT&&store&&day){try{count=localStorage.getItem(K)!==day}catch(e){count=false}}
+  var ac=window.AbortController?new AbortController():null;
+  var timer=setTimeout(function(){done=true;if(ac)ac.abort()},3000);
+  var req=fetch(SUPA+'/rest/v1/rpc/site_visit',{method:'POST',headers:{apikey:KEY,Authorization:'Bearer '+KEY,'Content-Type':'application/json'},body:JSON.stringify({p_count:count}),signal:ac?ac.signal:undefined})
+    .then(function(r){if(!r.ok)throw new Error(r.status);return r.json()});
+  Promise.all([req,window.I18N]).then(function(a){
+    var d=a[0];clearTimeout(timer);
+    if(done||!d||typeof d.today!=='number'||typeof d.total!=='number')return;
+    if(count){try{localStorage.setItem(K,day)}catch(e){}}
+    var T=window.T||function(k){return k},nf=function(n){return Number(n).toLocaleString('en-US')};
+    el.textContent=T('오늘 방문자')+' '+nf(d.today)+' · '+T('총 방문자')+' '+nf(d.total);
+    el.hidden=false;
+  }).catch(function(){clearTimeout(timer)});
 })();
 </script>
 
