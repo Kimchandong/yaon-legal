@@ -52,7 +52,7 @@ try{var qq=new URLSearchParams(location.search).get('lang'),cn=document.createEl
 var h=document.documentElement;h.lang=L;
 var F={th:'Noto+Sans+Thai',lo:'Noto+Sans+Lao',km:'Noto+Sans+Khmer',my:'Noto+Sans+Myanmar'};
 if(F[L])document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family='+F[L]+':wght@300;400;600;800&display=swap">');
-if(L!=='ko'){h.classList.add('i18n-wait');window.I18N=fetch('i18n/'+L+'.json?v=1796400000').then(function(r){return r.json()}).catch(function(){return {}})}else window.I18N=Promise.resolve({});
+if(L!=='ko'){h.classList.add('i18n-wait');window.I18N=fetch('i18n/'+L+'.json?v=1796500000').then(function(r){return r.json()}).catch(function(){return {}})}else window.I18N=Promise.resolve({});
 })();
 </script>
 
@@ -344,6 +344,38 @@ html:not([lang=ko]) .glab{white-space:normal}
 .langmenu a.on{color:#1a1206;background:linear-gradient(135deg,#f3d27a,#d9ad3c)}
 .langmenu a small{opacity:.6;font-size:12px}
 @media (max-width:900px){.lang{margin-left:auto;margin-right:8px}.langbtn{height:44px;padding:0 12px}.langbtn .ln{display:none}}
+/* 108 YouTube 채널 영상 */
+.yt{width:20px;height:20px;flex:none}
+.menu a.ytl,footer a.ytl{display:inline-flex;align-items:center;gap:8px}
+@media (min-width:901px){.menu a.ytl{padding:8px 10px}.menu a.ytl .ytt{display:none}}
+.ytsub{margin-top:24px}
+.vbox{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:24px;margin-top:48px;align-items:start}
+.vplayer{border-radius:var(--r);overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.vframe{position:relative;aspect-ratio:16/9;background:#000}
+.vframe iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vlist{list-style:none;display:grid;gap:8px}
+.vlist li[hidden]{display:none}
+.vlist button{display:grid;grid-template-columns:128px minmax(0,1fr);gap:12px;align-items:center;width:100%;padding:8px;border-radius:16px;background:transparent;border:1px solid transparent;color:inherit;font:inherit;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.vlist button:hover{background:#ffffff0a}
+.vlist button.on{background:var(--card);border-color:var(--line);box-shadow:inset 3px 0 0 var(--cyan)}
+.vth{position:relative;display:block;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000}
+.vth img{width:100%;height:100%;object-fit:cover}
+.vth .now{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#0009;color:#fff;font-size:17px;font-style:normal}
+.vlist button.on .now{display:flex}
+.vtx{display:block;min-width:0}
+.vtx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:15px;font-weight:600;line-height:1.4}
+.vtx small{display:flex;align-items:center;gap:8px;margin-top:4px;font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden}
+.vtx em{font-style:normal;font-size:13px;line-height:20px;padding:0 8px;border-radius:999px;color:var(--pink);border:1px solid #ff4fa366}
+.vmore{display:flex;align-items:center;justify-content:center;margin:16px auto 0;height:44px;padding:0 24px;border-radius:999px;background:#ffffff10;border:1px solid var(--line);color:var(--text);font:inherit;font-size:15px;font-weight:600;cursor:pointer;white-space:nowrap;width:max-content}
+.vmore[hidden]{display:none}
+.vbox.fb{grid-template-columns:1fr;max-width:860px;margin-inline:auto}
+.vbox.fb .vside{display:none}
+.vempty{display:none}
+#videos.vnone{padding:56px 0}
+#videos.vnone .vhead,#videos.vnone .vbox{display:none}
+#videos.vnone .vempty{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap;color:var(--sub);font-size:15px;text-align:center}
+@media (max-width:900px){.vbox{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px}.vlist button{grid-template-columns:96px minmax(0,1fr)}}
+@media (max-width:760px){.vbox{grid-template-columns:1fr;gap:16px;margin-top:32px}.vlist button{grid-template-columns:120px minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -358,6 +390,7 @@ html:not([lang=ko]) .glab{white-space:normal}
       <a href="#guide">가이드영상</a>
       <a href="#owner">업체등록</a>
       <a href="#faq">FAQ</a>
+      <a href="https://www.youtube.com/channel/UCNzgcmwASRxAMEmkeJ1rytg" class="ytl" aria-label="YouTube" title="YouTube" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0033" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.75 15.5 15.5 12 9.75 8.5z"/></svg><span class="ytt">YouTube</span></a>
     </nav>
     <div class="lang" id="lang"><button class="langbtn" id="langbtn" aria-label="언어" aria-haspopup="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 2.8 2.8 15.2 0 18M12 3c-2.8 2.8-2.8 15.2 0 18"/></svg><span class="ln" id="langname">한국어</span><span class="lc" id="langcode"></span></button><div class="langmenu" id="langmenu" role="menu"></div></div>
     <a href="#download" class="btn dl">앱 다운로드</a>
@@ -386,7 +419,7 @@ html:not([lang=ko]) .glab{white-space:normal}
       </div>
       <div class="statbox rv d4">
         <div class="stats">
-          <div><b class="slot" data-v="23만+">23만+</b><span class="lbl">업체정보</span></div>
+          <div><b class="slot" data-v="190만+">190만+</b><span class="lbl">업체정보</span></div>
           <div><b class="slot" data-v="11개국">11개국</b><span class="lbl">여행정보</span></div>
           <div><b class="slot" data-v="8개">8개</b><span class="lbl">앱 언어</span></div>
           <div><b class="slot" data-v="무료">무료</b><span class="lbl">업체 유료 예정</span></div>
@@ -421,6 +454,24 @@ html:not([lang=ko]) .glab{white-space:normal}
       <div class="phone" id="sphone"><div class="scr" id="sscr"></div></div>
       
     </div>
+  </div>
+</section>
+
+<!-- 2-1. YOUTUBE (108) — 채널 공개 영상 최신 10개, 서버 youtube-ref ?channel=1 -->
+<section id="videos">
+  <div class="wrap">
+    <div class="vhead center">
+      <span class="eyebrow rv">YouTube</span>
+      <h2 class="title rv d1"><span class="y">YAON</span> 유튜브 채널</h2>
+      <p class="lead rv d2">여행 정보와 앱 이용법을 영상으로 만나 보세요. 새 영상이 올라오면 여기에도 바로 보여요.</p>
+      <a class="btn y ytsub rv d3" href="https://www.youtube.com/channel/UCNzgcmwASRxAMEmkeJ1rytg?sub_confirmation=1" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0033" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.75 15.5 15.5 12 9.75 8.5z"/></svg>채널 구독</a>
+    </div>
+    <div class="vbox rv" id="vbox">
+      <div class="vplayer"><div class="vframe" id="vframe"></div></div>
+      <div class="vside"><ol class="vlist" id="vlist"></ol><button type="button" class="vmore" id="vmore" hidden>더 보기</button></div>
+      <div class="vfb" id="vfb" hidden><a class="vmore" href="https://www.youtube.com/channel/UCNzgcmwASRxAMEmkeJ1rytg" target="_blank" rel="noopener">채널에서 보기</a></div>
+    </div>
+    <p class="vempty" id="vempty"><span>YAON 유튜브 채널을 구독하고 새 영상을 가장 먼저 받아 보세요.</span><a class="btn y" href="https://www.youtube.com/channel/UCNzgcmwASRxAMEmkeJ1rytg?sub_confirmation=1" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0033" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.75 15.5 15.5 12 9.75 8.5z"/></svg>채널 구독</a></p>
   </div>
 </section>
 
@@ -568,6 +619,7 @@ html:not([lang=ko]) .glab{white-space:normal}
       <a href="legal.html">Terms · Privacy (5 languages)</a>
       <a href="delete-account.html">계정 삭제</a>
       <a href="data-sources.html">데이터 출처</a>
+      <a href="https://www.youtube.com/channel/UCNzgcmwASRxAMEmkeJ1rytg" class="ytl" target="_blank" rel="noopener"><svg class="yt" viewBox="0 0 24 24" aria-hidden="true"><path fill="#ff0033" d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8z"/><path fill="#fff" d="M9.75 15.5 15.5 12 9.75 8.5z"/></svg>YouTube</a>
     </nav>
   </div>
   <div class="wrap vcount" id="vcount" hidden></div>
@@ -698,6 +750,38 @@ document.querySelectorAll('.vshort').forEach(function(w){
 // 마지막 다운로드 버튼 = 위쪽 버튼 복사
 document.getElementById('ctaStores').innerHTML=document.querySelector('.hero .stores').innerHTML;
 document.querySelectorAll('.store').forEach(function(a){var u=a.getAttribute('aria-label')==='App Store'?STORE.ios:STORE.android;if(u){a.href=u;a.target='_blank';a.rel='noopener';var em=a.querySelector('em');em&&em.remove()}});
+// 108 YAON 유튜브 채널 영상 — 화면 가까이 오면 목록을 받고 플레이어를 불러옴(자동 재생 없음)
+// 못 받으면 업로드 재생목록 임베드 + [채널에서 보기] · 0개면 섹션 대신 [채널 구독] 한 줄
+(function(){
+  var CH='UCNzgcmwASRxAMEmkeJ1rytg',UU='UU'+CH.slice(2),API='https://axgcrhfyyaaarsfnoeib.supabase.co/functions/v1/youtube-ref?channel=1',SHOW=5,EMB='https://www.youtube-nocookie.com/embed/';
+  var sec=document.getElementById('videos'),box=document.getElementById('vbox'),fr=document.getElementById('vframe'),ol=document.getElementById('vlist'),more=document.getElementById('vmore'),fb=document.getElementById('vfb');
+  function ifr(src){fr.innerHTML='<iframe src="'+src+'" title="YAON YouTube" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>'}
+  function esc(x){return String(x).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var df=null;try{df=new Intl.DateTimeFormat(window.LANG,{year:'numeric',month:'short',day:'numeric'})}catch(e){}
+  function dt(x){var d=new Date(x);return isNaN(d)?'':(df?df.format(d):String(x).slice(0,10))}
+  function play(list,i,user){
+    ifr(EMB+encodeURIComponent(list[i].id)+'?rel=0&playsinline=1'+(user?'&autoplay=1':''));
+    
+    [].forEach.call(ol.querySelectorAll('button'),function(b,k){b.classList.toggle('on',k===i);if(k===i)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});
+  }
+  function fallback(){box.classList.add('fb');ifr(EMB+'videoseries?list='+UU+'&rel=0');fb.hidden=false}
+  function load(){
+    var ac=window.AbortController?new AbortController():null,t=setTimeout(function(){if(ac)ac.abort()},8000);
+    fetch(API,{signal:ac?ac.signal:undefined}).then(function(r){if(!r.ok)throw new Error(r.status);return r.json()}).then(function(d){
+      clearTimeout(t);
+      if(!d||d.ok===false||!Array.isArray(d.videos))return fallback();
+      var list=d.videos.filter(function(v){return v&&v.id});
+      if(!list.length){sec.classList.add('vnone');return}
+      ol.innerHTML=list.map(function(v,i){return '<li'+(i>=SHOW?' hidden':'')+'><button type="button"><span class="vth"><img src="'+esc(v.thumb)+'" alt="" loading="lazy"><i class="now">▶</i></span><span class="vtx"><b>'+esc(v.title)+'</b><small>'+(v.isShort?'<em>'+T('숏폼')+'</em>':'')+dt(v.publishedAt)+'</small></span></button></li>'}).join('');
+      [].forEach.call(ol.querySelectorAll('button'),function(b,i){b.onclick=function(){play(list,i,true);if(innerWidth<=760)fr.scrollIntoView({behavior:'smooth',block:'start'})}});
+      more.hidden=list.length<=SHOW;
+      more.onclick=function(){[].forEach.call(ol.children,function(li){li.hidden=false});more.hidden=true};
+      play(list,0,false);
+    }).catch(function(){clearTimeout(t);fallback()});
+  }
+  var vo=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){vo.disconnect();load()}},{rootMargin:'300px 0px'});
+  vo.observe(sec);
+})();
 </script>
 <script>
 (function(){
